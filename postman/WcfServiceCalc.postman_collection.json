@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "CCD Week 4 - WCF Calculator (SOAP)",
+    "description": "Cross-platform Postman collection for ServiceCalc (.NET 8 + CoreWCF). Change the {{baseUrl}} variable from http://localhost:5000 to your AWS Elastic Beanstalk URL after deployment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (default.html)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "2. View WSDL Contract",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Service1.svc?wsdl"
+      }
+    },
+    {
+      "name": "3. SOAP - Add (12 + 8)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+          { "key": "SOAPAction", "value": "\"http://tempuri.org/IService1/Add\"" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tem=\"http://tempuri.org/\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <tem:Add>\n      <tem:n1>12</tem:n1>\n      <tem:n2>8</tem:n2>\n    </tem:Add>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": "{{baseUrl}}/Service1.svc"
+      }
+    },
+    {
+      "name": "4. SOAP - Subtract (12 - 8)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+          { "key": "SOAPAction", "value": "\"http://tempuri.org/IService1/Subtract\"" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tem=\"http://tempuri.org/\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <tem:Subtract>\n      <tem:n1>12</tem:n1>\n      <tem:n2>8</tem:n2>\n    </tem:Subtract>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": "{{baseUrl}}/Service1.svc"
+      }
+    },
+    {
+      "name": "5. SOAP - Multiply (12 * 8)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+          { "key": "SOAPAction", "value": "\"http://tempuri.org/IService1/Multiply\"" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tem=\"http://tempuri.org/\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <tem:Multiply>\n      <tem:n1>12</tem:n1>\n      <tem:n2>8</tem:n2>\n    </tem:Multiply>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": "{{baseUrl}}/Service1.svc"
+      }
+    },
+    {
+      "name": "6. SOAP - Divide (12 / 4)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+          { "key": "SOAPAction", "value": "\"http://tempuri.org/IService1/Divide\"" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tem=\"http://tempuri.org/\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <tem:Divide>\n      <tem:n1>12</tem:n1>\n      <tem:n2>4</tem:n2>\n    </tem:Divide>\n  </soapenv:Body>\n</soapenv:Envelope>"
+        },
+        "url": "{{baseUrl}}/Service1.svc"
+      }
+    }
+  ]
+}
